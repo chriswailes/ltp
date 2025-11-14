@@ -83,7 +83,7 @@ static void run(unsigned int n)
 		args->tls = tc->tls;
 	}
 
-	TEST(clone3(args, tc->size));
+	TEST(clone3(args, tc->size, NULL, NULL));
 
 	if (!TST_RET)
 		exit(EXIT_SUCCESS);

@@ -75,9 +75,9 @@ struct clone_args_minimal {
 	uint64_t __attribute__((aligned(8))) tls;
 };
 
-static inline int clone3(struct clone_args *args, size_t size)
+static inline int clone3(struct clone_args *cl_args, size_t size, int (*)(void*), void*)
 {
-	return tst_syscall(__NR_clone3, args, size);
+	return tst_syscall(__NR_clone3, cl_args, size);
 }
 #endif
 
